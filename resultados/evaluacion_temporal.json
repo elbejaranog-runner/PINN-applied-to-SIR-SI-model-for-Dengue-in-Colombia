@@ -1,0 +1,81 @@
+{
+  "selected": "3x64",
+  "split": {
+    "train": 313,
+    "validation": 52,
+    "test": 52
+  },
+  "pinn": {
+    "config": {
+      "adam_steps": 2500,
+      "lbfgs_steps": 500,
+      "lr": 0.003,
+      "data_weight": 100.0,
+      "name": "3x64",
+      "depth": 3,
+      "width": 64,
+      "physics_weight": 1.0
+    },
+    "seed": 2026,
+    "seconds": 304.15285029999995,
+    "rates": [
+      0.7815245649661742,
+      0.3120198885012344,
+      0.09450472524441955
+    ],
+    "loss": 0.29838740517364004,
+    "data_loss": 0.0026128979006514287,
+    "physics_loss": 0.0370976151084972,
+    "gradient_inf": 0.34671948000867125,
+    "adam_end": {
+      "loss": 6.1130949724470245,
+      "data": 0.06106293911027579,
+      "physics": 0.006801061419445023
+    },
+    "lbfgs_evaluations": 587,
+    "network_parameters": 8773,
+    "flow_scale": 0.00022261964633097525,
+    "training_weeks": 365,
+    "termination": "presupuesto de optimización; gradiente final registrado"
+  },
+  "test": {
+    "PINN": {
+      "rmse": 25922.04922226624,
+      "mae": 16467.86292761239,
+      "r2": -745.2504390319904
+    },
+    "EDO_tasas_PINN": {
+      "rmse": 1942.0370946310672,
+      "mae": 1694.423076923077,
+      "r2": -3.1885237261164514
+    }
+  },
+  "diagnostics_training": {
+    "residual_rmse_per_day": [
+      4.481415761138739e-05,
+      5.248890675760751e-05,
+      4.80396403062745e-05,
+      2.8113254410449477e-05,
+      2.8113254410445984e-05
+    ],
+    "residual_rmse_overall": 4.1597863509743956e-05,
+    "human_mass_error": 2.220446049250313e-16,
+    "vector_mass_error": 2.220446049250313e-16,
+    "minimum_state": 4.788673322935471e-13,
+    "initial_error": 1.1102230246251565e-16
+  },
+  "diagnostics_full": {
+    "residual_rmse_per_day": [
+      0.001442444290232026,
+      0.0014402070088788746,
+      4.710691805189773e-05,
+      0.00044471191189678956,
+      0.00044471191189678934
+    ],
+    "residual_rmse_overall": 0.000954211526836786,
+    "human_mass_error": 2.220446049250313e-16,
+    "vector_mass_error": 2.220446049250313e-16,
+    "minimum_state": 4.788752647277074e-13,
+    "initial_error": 1.1102230246251565e-16
+  }
+}

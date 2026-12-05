@@ -1,0 +1,10 @@
+{
+  "status": "OK",
+  "weekly_rows": 417,
+  "cases": 167574,
+  "quadrature_5_vs_10_max_cases": 1.9982599894774467e-05,
+  "dop853_refinement_max_cases": 1.4946476767363492e-05,
+  "metrics_recomputed": true,
+  "checkpoint_reproduces_predictions": true,
+  "test_year_excluded_from_training": true
+}

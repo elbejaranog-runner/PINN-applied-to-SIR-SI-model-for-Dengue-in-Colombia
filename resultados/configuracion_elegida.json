@@ -1,0 +1,10 @@
+{
+  "adam_steps": 2500,
+  "lbfgs_steps": 500,
+  "lr": 0.003,
+  "data_weight": 100.0,
+  "name": "3x64",
+  "depth": 3,
+  "width": 64,
+  "physics_weight": 1.0
+}

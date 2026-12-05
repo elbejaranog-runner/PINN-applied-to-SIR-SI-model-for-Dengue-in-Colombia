@@ -1,0 +1,68 @@
+{
+  "config": {
+    "adam_steps": 2500,
+    "lbfgs_steps": 500,
+    "lr": 0.003,
+    "data_weight": 100.0,
+    "name": "3x64",
+    "depth": 3,
+    "width": 64,
+    "physics_weight": 10.0,
+    "collocation": 729
+  },
+  "seed": 2026,
+  "seconds": 197.71242949999942,
+  "rates": [
+    0.3469275856359815,
+    0.4839310587614893,
+    0.11988018264638112
+  ],
+  "loss": 0.00011878353131063762,
+  "data_loss": 6.892074153453553e-09,
+  "physics_loss": 1.1809432389529227e-05,
+  "gradient_inf": 0.0006425913238017835,
+  "adam_end": {
+    "loss": 0.0014213422307642089,
+    "data": 7.039041242017418e-06,
+    "physics": 7.174381065624671e-05
+  },
+  "lbfgs_evaluations": 559,
+  "network_parameters": 8773,
+  "flow_scale": 0.06434117376143184,
+  "training_weeks": 26,
+  "termination": "presupuesto de optimización; gradiente final registrado",
+  "truth": [
+    0.35,
+    0.45,
+    0.1
+  ],
+  "relative_parameter_error": [
+    0.008778326754338588,
+    0.0754023528033095,
+    0.19880182646381112
+  ],
+  "fit": {
+    "rmse": 34.839112087529216,
+    "mae": 22.173471834421107,
+    "r2": 0.9999998670818805
+  },
+  "diagnostics": {
+    "residual_rmse_per_day": [
+      0.0002233976352218252,
+      0.00027801697678345194,
+      0.00020266891852334967,
+      0.00015596321526389613,
+      0.00015596321526389616
+    ],
+    "residual_rmse_overall": 0.00020829002970322076,
+    "human_mass_error": 2.220446049250313e-16,
+    "vector_mass_error": 2.220446049250313e-16,
+    "minimum_state": 1.5691994415087755e-09,
+    "initial_error": 2.220446049250313e-16
+  },
+  "ode_same_rates": {
+    "rmse": 1302.0705698824847,
+    "mae": 465.90164106008035,
+    "r2": 0.9998143396870683
+  }
+}

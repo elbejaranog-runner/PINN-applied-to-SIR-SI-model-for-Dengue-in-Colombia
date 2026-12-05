@@ -1,0 +1,18 @@
+{
+  "Articulo_PINN_Dengue.pdf": {
+    "bytes": 602802,
+    "sha256": "faacc4123ab93468332e43085087da3a30d2a5ccb5ec14471c9e709045b78d95"
+  },
+  "Articulo_PINN_Dengue_LaTeX.zip": {
+    "bytes": 1293599,
+    "sha256": "d3c0362c8e43a71e21435e651ba1b61a495848a00c93cf121d6d3bb57b71a012"
+  },
+  "Comparacion_perdidas_PINN.pdf": {
+    "bytes": 470577,
+    "sha256": "851df5a123c3f1285cb0c59765641d58cae5349cff476413c9968cdc613271d7"
+  },
+  "PINN_Dengue_Proyecto.zip": {
+    "bytes": 4127334,
+    "sha256": "9fceb4686f3a7f26451909a086db6dba44b6fd65150c2085a55ac95521502ab8"
+  }
+}

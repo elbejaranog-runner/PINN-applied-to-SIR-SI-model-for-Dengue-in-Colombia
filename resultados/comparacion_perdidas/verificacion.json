@@ -1,0 +1,54 @@
+{
+  "status": "OK",
+  "runs": 8,
+  "checks": [
+    {
+      "id": "estados_explicita_2026",
+      "quadrature_max_cases": 2.1181612864602357,
+      "quadrature_relative_peak": 5.04739063721601e-06,
+      "ode_refinement_max_cases": 8.338858606293797e-06
+    },
+    {
+      "id": "estados_exacta_2026",
+      "quadrature_max_cases": 0.3740766070841346,
+      "quadrature_relative_peak": 8.913914045484745e-07,
+      "ode_refinement_max_cases": 8.349481504410505e-06
+    },
+    {
+      "id": "estados_explicita_2027",
+      "quadrature_max_cases": 0.06391484098276123,
+      "quadrature_relative_peak": 1.5230340202027642e-07,
+      "ode_refinement_max_cases": 8.34133243188262e-06
+    },
+    {
+      "id": "estados_exacta_2027",
+      "quadrature_max_cases": 1.1969667677476536,
+      "quadrature_relative_peak": 2.8522657340624735e-06,
+      "ode_refinement_max_cases": 8.327740943059325e-06
+    },
+    {
+      "id": "incidencia_explicita_2026",
+      "quadrature_max_cases": 0.8300456703291275,
+      "quadrature_relative_peak": 1.9779252749361283e-06,
+      "ode_refinement_max_cases": 2.5004963390529156e-05
+    },
+    {
+      "id": "incidencia_exacta_2026",
+      "quadrature_max_cases": 0.5351767886022571,
+      "quadrature_relative_peak": 1.2752788606388662e-06,
+      "ode_refinement_max_cases": 4.963524406775832e-05
+    },
+    {
+      "id": "incidencia_explicita_2027",
+      "quadrature_max_cases": 0.1128394611296244,
+      "quadrature_relative_peak": 2.6888643620050324e-07,
+      "ode_refinement_max_cases": 2.6104709831997752e-05
+    },
+    {
+      "id": "incidencia_exacta_2027",
+      "quadrature_max_cases": 0.7551015487406403,
+      "quadrature_relative_peak": 1.7993400746314537e-06,
+      "ode_refinement_max_cases": 2.0786537788808346e-06
+    }
+  ]
+}

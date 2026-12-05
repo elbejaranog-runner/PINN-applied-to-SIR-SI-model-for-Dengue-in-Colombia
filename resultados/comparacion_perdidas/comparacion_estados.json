@@ -1,0 +1,358 @@
+[
+  {
+    "id": "estados_explicita_2026",
+    "observation": "estados",
+    "ic_mode": "explicita",
+    "seed": 2026,
+    "rates": [
+      0.34983712522381033,
+      0.44997314151897505,
+      0.0999790329495775
+    ],
+    "relative_parameter_error": [
+      0.0004653565033989933,
+      5.968551338880129e-05,
+      0.00020967050422510125
+    ],
+    "mean_parameter_error_percent": 0.024490417367096524,
+    "max_parameter_error_percent": 0.04653565033989933,
+    "loss": 3.110120328042191e-06,
+    "data_loss": 1.8787644701423528e-07,
+    "initial_loss": 1.6006778228018335e-09,
+    "physics_loss": 2.9062371027999373e-07,
+    "seconds": 414.56154800000013,
+    "adam_end_loss": 0.001212313410345527,
+    "adam_best_loss": 0.001212313410345527,
+    "lbfgs_start_loss": 0.001212313410345527,
+    "lbfgs_evaluations": 1639,
+    "gradient_inf": 8.236733216318698e-05,
+    "fit": {
+      "rmse": 71.28842774400142,
+      "mae": 38.56267519898837,
+      "r2": 0.9999994434706094
+    },
+    "ode_true_initial": {
+      "rmse": 54.768592569458626,
+      "mae": 22.43781247773954,
+      "r2": 0.9999996715167773
+    },
+    "ode_network_initial": {
+      "rmse": 42.09308226673309,
+      "mae": 17.166283903772975,
+      "r2": 0.9999998059688365
+    },
+    "neural_ode_gap_rmse": 66.30741310714933,
+    "state_rmse": 0.00019025106803988756,
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        3.6571619521954224e-05,
+        4.4991460842094015e-05,
+        3.091134264476036e-05,
+        1.8414695896169184e-05,
+        1.8414695896169184e-05
+      ],
+      "residual_rmse_overall": 3.160831554247343e-05,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 1.1319283026658237e-07,
+      "initial_error": 2.9811990115601733e-05
+    },
+    "config": {
+      "depth": 3,
+      "width": 64,
+      "adam_steps": 5000,
+      "lbfgs_steps": 1500,
+      "initial_lr": 0.001,
+      "lr_step": 1000,
+      "lr_factor": 0.5,
+      "weights": {
+        "data": 1.0,
+        "initial": 10.0,
+        "physics": 10.0
+      },
+      "collocation": 729,
+      "time_scale_days": 7,
+      "observation_times": 26
+    },
+    "truth": [
+      0.35,
+      0.45,
+      0.1
+    ],
+    "x0": [
+      0.98,
+      0.01,
+      0.01,
+      0.95,
+      0.05
+    ],
+    "source": "Adaptación controlada; no réplica literal del artículo"
+  },
+  {
+    "id": "estados_exacta_2026",
+    "observation": "estados",
+    "ic_mode": "exacta",
+    "seed": 2026,
+    "rates": [
+      0.3498968397645949,
+      0.45000253772978194,
+      0.10002162561839573
+    ],
+    "relative_parameter_error": [
+      0.00029474352972878675,
+      5.639399515391632e-06,
+      0.00021625618395720858
+    ],
+    "mean_parameter_error_percent": 0.017221303773379566,
+    "max_parameter_error_percent": 0.029474352972878676,
+    "loss": 1.0843199472280064e-06,
+    "data_loss": 1.0583708058864755e-07,
+    "initial_loss": 6.170198059330607e-32,
+    "physics_loss": 9.784828666393588e-08,
+    "seconds": 576.7793336000002,
+    "adam_end_loss": 0.0005253244404506061,
+    "adam_best_loss": 0.0005253244404506061,
+    "lbfgs_start_loss": 0.0005253244404506061,
+    "lbfgs_evaluations": 1633,
+    "gradient_inf": 1.2393140010592487e-06,
+    "fit": {
+      "rmse": 30.158402141611685,
+      "mae": 17.058759520060597,
+      "r2": 0.9999999003983145
+    },
+    "ode_true_initial": {
+      "rmse": 36.894199834747965,
+      "mae": 15.179140473434474,
+      "r2": 0.9999998509382474
+    },
+    "ode_network_initial": {
+      "rmse": 36.89419983473025,
+      "mae": 15.179140473440047,
+      "r2": 0.9999998509382474
+    },
+    "neural_ode_gap_rmse": 41.075798955905434,
+    "state_rmse": 0.0001427705773014832,
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        1.604199699950373e-05,
+        1.8390560486995864e-05,
+        2.4519177606676213e-05,
+        1.4939484355670659e-05,
+        1.493948435567061e-05
+      ],
+      "residual_rmse_overall": 1.8128016101561287e-05,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 3.693751225447984e-09,
+      "initial_error": 2.220446049250313e-16
+    },
+    "config": {
+      "depth": 3,
+      "width": 64,
+      "adam_steps": 5000,
+      "lbfgs_steps": 1500,
+      "initial_lr": 0.001,
+      "lr_step": 1000,
+      "lr_factor": 0.5,
+      "weights": {
+        "data": 1.0,
+        "initial": 10.0,
+        "physics": 10.0
+      },
+      "collocation": 729,
+      "time_scale_days": 7,
+      "observation_times": 26
+    },
+    "truth": [
+      0.35,
+      0.45,
+      0.1
+    ],
+    "x0": [
+      0.98,
+      0.01,
+      0.01,
+      0.95,
+      0.05
+    ],
+    "source": "Adaptación controlada; no réplica literal del artículo"
+  },
+  {
+    "id": "estados_explicita_2027",
+    "observation": "estados",
+    "ic_mode": "explicita",
+    "seed": 2027,
+    "rates": [
+      0.34987419778929085,
+      0.4499152907498848,
+      0.09999163078685322
+    ],
+    "relative_parameter_error": [
+      0.0003594348877403572,
+      0.00018824277803382766,
+      8.36921314678607e-05
+    ],
+    "mean_parameter_error_percent": 0.02104565990806818,
+    "max_parameter_error_percent": 0.03594348877403572,
+    "loss": 1.2968676223340034e-06,
+    "data_loss": 1.5328120208887287e-07,
+    "initial_loss": 2.3496528221877544e-10,
+    "physics_loss": 1.1412367674229428e-07,
+    "seconds": 428.55969890000006,
+    "adam_end_loss": 0.0010761175888819186,
+    "adam_best_loss": 0.0010761175888819186,
+    "lbfgs_start_loss": 0.0010761175888819186,
+    "lbfgs_evaluations": 1622,
+    "gradient_inf": 3.9840167935086845e-06,
+    "fit": {
+      "rmse": 66.97962733538063,
+      "mae": 39.01034378452363,
+      "r2": 0.9999995087127591
+    },
+    "ode_true_initial": {
+      "rmse": 53.43626693571681,
+      "mae": 21.81488535800309,
+      "r2": 0.9999996873040525
+    },
+    "ode_network_initial": {
+      "rmse": 47.11689810607846,
+      "mae": 19.238844964860625,
+      "r2": 0.9999997568896691
+    },
+    "neural_ode_gap_rmse": 76.52367689547108,
+    "state_rmse": 0.00017182131587663136,
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        2.934945615868276e-05,
+        2.450473082934818e-05,
+        1.4597191941754963e-05,
+        1.33471934708975e-05,
+        1.3347193470897507e-05
+      ],
+      "residual_rmse_overall": 2.015562238936233e-05,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 1.5240420421622135e-07,
+      "initial_error": 1.1957362728414953e-05
+    },
+    "config": {
+      "depth": 3,
+      "width": 64,
+      "adam_steps": 5000,
+      "lbfgs_steps": 1500,
+      "initial_lr": 0.001,
+      "lr_step": 1000,
+      "lr_factor": 0.5,
+      "weights": {
+        "data": 1.0,
+        "initial": 10.0,
+        "physics": 10.0
+      },
+      "collocation": 729,
+      "time_scale_days": 7,
+      "observation_times": 26
+    },
+    "truth": [
+      0.35,
+      0.45,
+      0.1
+    ],
+    "x0": [
+      0.98,
+      0.01,
+      0.01,
+      0.95,
+      0.05
+    ],
+    "source": "Adaptación controlada; no réplica literal del artículo"
+  },
+  {
+    "id": "estados_exacta_2027",
+    "observation": "estados",
+    "ic_mode": "exacta",
+    "seed": 2027,
+    "rates": [
+      0.34973290381687433,
+      0.4501867751334327,
+      0.10002623247540715
+    ],
+    "relative_parameter_error": [
+      0.0007631319517875657,
+      0.000415055852072626,
+      0.0002623247540714524
+    ],
+    "mean_parameter_error_percent": 0.04801708526438814,
+    "max_parameter_error_percent": 0.07631319517875657,
+    "loss": 1.3374636852858262e-06,
+    "data_loss": 9.378682149264996e-08,
+    "initial_loss": 6.170198059330607e-32,
+    "physics_loss": 1.2436768637931762e-07,
+    "seconds": 597.9281604000003,
+    "adam_end_loss": 0.0005609035258022229,
+    "adam_best_loss": 0.0005609035258022229,
+    "lbfgs_start_loss": 0.0005609035258022229,
+    "lbfgs_evaluations": 1653,
+    "gradient_inf": 1.691289931789155e-05,
+    "fit": {
+      "rmse": 38.19169824760506,
+      "mae": 21.645893944783722,
+      "r2": 0.9999998402694554
+    },
+    "ode_true_initial": {
+      "rmse": 63.07349687237007,
+      "mae": 26.194769882191046,
+      "r2": 0.9999995643438486
+    },
+    "ode_network_initial": {
+      "rmse": 63.07349687234466,
+      "mae": 26.194769882166177,
+      "r2": 0.9999995643438486
+    },
+    "neural_ode_gap_rmse": 46.25549921340705,
+    "state_rmse": 0.00013439734782460603,
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        2.3166442310673878e-05,
+        2.4001677874167205e-05,
+        1.888080764307464e-05,
+        1.531122384735664e-05,
+        1.5311223847356825e-05
+      ],
+      "residual_rmse_overall": 1.9688151963917726e-05,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 3.2533502533332237e-07,
+      "initial_error": 2.220446049250313e-16
+    },
+    "config": {
+      "depth": 3,
+      "width": 64,
+      "adam_steps": 5000,
+      "lbfgs_steps": 1500,
+      "initial_lr": 0.001,
+      "lr_step": 1000,
+      "lr_factor": 0.5,
+      "weights": {
+        "data": 1.0,
+        "initial": 10.0,
+        "physics": 10.0
+      },
+      "collocation": 729,
+      "time_scale_days": 7,
+      "observation_times": 26
+    },
+    "truth": [
+      0.35,
+      0.45,
+      0.1
+    ],
+    "x0": [
+      0.98,
+      0.01,
+      0.01,
+      0.95,
+      0.05
+    ],
+    "source": "Adaptación controlada; no réplica literal del artículo"
+  }
+]

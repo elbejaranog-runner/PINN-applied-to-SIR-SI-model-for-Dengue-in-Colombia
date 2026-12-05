@@ -1,0 +1,110 @@
+\documentclass[letterpaper,11pt,twoside]{article-unal}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{stfloats}
+\usepackage[colorlinks=true,urlcolor=AzulUno,citecolor=AzulUno,linkcolor=AzulUno]{hyperref}
+\pgfplotsset{compat=1.18}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AtBeginDocument{\renewcommand{\tablename}{Tabla}\decimalpoint}
+\makeatletter
+\newcommand{\tableinput}[1]{\@@input #1 }
+\makeatother
+\fancyfoot[L]{\footnotesize Inteligencia Artificial · Universidad Nacional de Colombia}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\fancyfoot[L]{\footnotesize Inteligencia Artificial · Universidad Nacional de Colombia}\renewcommand{\footrulewidth}{0.5pt}}
+\input{resultados.tex}
+\title{Una PINN para el modelo determinista SIR--SI de dengue en el Valle del Cauca}
+\author{\authorname{Elián Steven Bejarano González y Johan Sebastian Sosa Amado}
+\affiliation{Universidad Nacional de Colombia · Asignatura de Inteligencia Artificial}
+\affiliation{Profesor Darwin Eduardo Martinez Riano, Ph. D.}}
+\date{Diciembre de 2026}
+\abstract{Se estudia una red neuronal informada por ecuaciones diferenciales para representar la transmisión de dengue entre humanos y mosquitos en el Valle del Cauca. La red aproxima los cinco estados de un modelo determinista SIR--SI y estima sus tasas de transmisión y recuperación. Su diseño incorpora positividad, conservación de las poblaciones y condiciones iniciales exactas. Se utilizan 167\,574 registros de Sivigila, agregados en 417 semanas de 2017 a 2024. Se comparan profundidad, anchura y peso del residual diferencial mediante una separación temporal; además, se realiza un ajuste de toda la serie, un control con datos sintéticos. La arquitectura seleccionada tiene tres capas de 64 neuronas. Su ajuste retrospectivo alcanza RMSE de 44.86 casos, pero la reintegración con las mismas tasas eleva el error a 1468.23 casos y la extrapolación a 2024 alcanza RMSE de 25922.05 casos. Estos resultados muestran la necesidad de evaluar conjuntamente ajuste, cumplimiento dinámico y extrapolación temporal.}
+\keywords{Dengue, Redes Neuronales Informadas, SIR--SI, Diferenciación Automática, Incidencia Semanal, Valle del Cauca, Aprendizaje Científico}
+\begin{document}
+\maketitle
+
+\section{Introducción}
+Los registros semanales de dengue describen una sucesión de contagios, mientras que un modelo compartimental representa cómo cambia la población susceptible, infectada y recuperada. Vincular ambas descripciones exige precisar qué cantidad observa la red. En el dengue también intervienen los mosquitos: la transmisión hacia humanos depende de los vectores infectados, y la infección vectorial depende de los humanos infectados. En este trabajo se conserva el componente determinista SIR--SI de la monografía de \cite{monografia} para estudiar cómo una arquitectura neuronal puede incorporar esas relaciones.
+
+\cite{raissi2019} formularon un esquema de aprendizaje en el que una red aproxima la solución y la función de pérdida incluye residuos de las ecuaciones obtenidos mediante diferenciación automática. Esta idea permite usar observaciones parciales y restricciones dinámicas dentro de un mismo problema de optimización. La revisión de \cite{cuomo2022} muestra que la arquitectura, las activaciones y el balance de pérdidas influyen en la calidad de la aproximación; una penalización diferencial no garantiza por sí sola una solución precisa.
+
+En epidemiología, \cite{ogueda2023} emplearon redes informadas para modelos deterministas de infección con movilidad entre poblaciones. Su estudio constituye un antecedente para aprender estados y parámetros conjuntamente. En dengue, \cite{pandey2013} compararon formulaciones vector--huésped y SIR, y relacionaron el modelo con infecciones acumuladas observadas. Este antecedente ayuda a distinguir la incidencia durante una semana de la prevalencia instantánea, diferencia que determina la capa de observación utilizada aquí.
+
+El objetivo es implementar y evaluar una PINN para el modelo determinista SIR--SI usando todos los años disponibles del archivo de Sivigila del Valle del Cauca. El análisis se centra en el diseño de la red y sus restricciones, no en declarar superioridad predictiva. Se estudian tres tamaños de red, dos pesos de la física y la sensibilidad a la inicialización. Una prueba temporal y una reintegración independiente permiten establecer qué parte del desempeño procede del ajuste flexible de la red y qué parte es compatible con el sistema dinámico.
+
+\section{Metodología}
+La implementación separa la preparación de datos, la integración del sistema, la red neuronal y los experimentos. Se ajustan primero las decisiones de arquitectura con un periodo de validación. Luego se evalúa el año reservado y, en un experimento distinto, se describe la serie completa mediante un ajuste retrospectivo. Todo el cálculo utiliza precisión de 64 bits y conserva configuraciones, pesos entrenados e historiales.
+
+\subsection{Datos y escala de observación}
+El archivo consolidado contiene 819\,814 registros nacionales del evento 210. Se selecciona el departamento de ocurrencia 76, que incluye Cali y Buenaventura, y se conservan casos probables y confirmados. Se excluyen ajustes 6 y D y se verifica la unicidad del par año--identificador. En el subconjunto territorial no se encontraron duplicados ni registros que requirieran esas exclusiones. El resultado contiene 167\,574 casos en 417 semanas sin semanas vacías, de 2017 a 2024 \cite{ins}. La tabla~\ref{tab:datos} resume su distribución.
+
+\begin{table}[htbp]\centering\small
+\caption{Cobertura anual. La semana 53 de 2020 se conserva.}\label{tab:datos}
+\begin{tabular}{rrrr}\toprule Año&Semanas&Casos&Media semanal\\\midrule
+\tableinput{tabla_datos.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Se usan los campos \texttt{ano} y \texttt{semana} del archivo; no se reasignan los registros a partir de la fecha de síntomas. Las semanas se ubican en un calendario de domingo a sábado con la regla de cuatro días para la primera semana del año. La serie abarca del 1 de enero de 2017 al 28 de diciembre de 2024. Para evitar suponer una población anual no incluida en los datos, se fija una población de referencia $N_*=4\,658\,811$, tomada del valor de 2022 en la monografía. La fracción de notificación $\rho=0.20$ es un supuesto; ambas cantidades fijan la escala y condicionan la interpretación de las tasas estimadas.
+
+\subsection{Sistema determinista}
+El estado $X=(S_h,I_h,R_h,S_v,I_v)$ contiene proporciones humanas y vectoriales. Con tiempo en días, el sistema es
+\begin{align}
+\dot S_h&=-\beta_h S_hI_v,\label{eq:modelo}\\
+\dot I_h&=\beta_h S_hI_v-\gamma I_h,\quad
+\dot R_h=\gamma I_h,\notag\\
+\dot S_v&=\mu_v I_v-\beta_v S_vI_h,\notag\\
+\dot I_v&=\beta_v S_vI_h-\mu_v I_v.\notag
+\end{align}
+Las tasas $\beta_h,\beta_v,\gamma$ se estiman y $\mu_v=0.10$ día$^{-1}$ permanece fija. Se conserva mezcla homogénea, ausencia de reinfección, población humana cerrada y reposición de mosquitos muertos por susceptibles. No se incorporan términos estocásticos. El vector de tasas es constante durante toda la trayectoria y los estados no se reinician al cambiar de año.
+
+Se fija $S_h(0)=0.5$, $I_h(0)=y_1/(\rho N_*)$, $R_h(0)=0.5-I_h(0)$ e $I_v(0)=0.2I_h(0)/(\mu_v+0.2I_h(0))$, con $S_v(0)=1-I_v(0)$. Esta inicialización reproduce la regla de la monografía y utiliza solo la primera semana; es una aproximación de prevalencia, no una medición del estado inicial. La salida comparable con los registros es
+\begin{equation}\label{eq:obs}
+\widehat y_k=\rho N_*\int_{7(k-1)}^{7k}\beta_h\widehat S_h(t)\widehat I_v(t)\,dt.
+\end{equation}
+La integral se calcula por cuadratura de Gauss--Legendre de cinco nodos en cada semana. Así, $I_h(t)$ no se iguala directamente a los casos semanales. El desfase entre infección y registro no se modela explícitamente.
+
+\subsection{Arquitectura y restricciones}
+Una red densa recibe $\tau=2t/T-1$ y produce cinco valores. Se comparan dos capas de 32 neuronas, tres de 32 y tres de 64, todas con activación $\tanh$. La figura~\ref{fig:arquitectura} resume cómo se conectan la red, la observación y el residual diferencial. Los pesos se inicializan con Xavier normal y los sesgos en cero.
+\begin{align}
+z_\phi(t)&=\log X_0+\frac{t}{7+t}\operatorname{MLP}_\phi(\tau),\label{eq:red}\\
+\widehat X_\phi(t)&=\left(\operatorname{softmax}(z_{1:3}),\operatorname{softmax}(z_{4:5})\right).\notag
+\end{align}
+Las dos funciones \textit{softmax} aseguran estados positivos y sumas unitarias. Como el término neuronal se anula en $t=0$, la condición inicial se cumple exactamente. No se necesita una penalización adicional de condiciones iniciales o conservación. Las tasas se parametrizan mediante $\theta=a+(b-a)\operatorname{sigmoid}(u)$, con $\beta_h,\beta_v\in[0.02,1]$ y $\gamma\in[0.025,0.5]$, en día$^{-1}$. Las cotas evitan tasas negativas o arbitrariamente grandes; no establecen identificabilidad epidemiológica.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.97\textwidth]{figuras/arquitectura.pdf}
+\caption{Arquitectura implementada. La observación integra incidencia; la diferenciación automática actúa sobre los cinco estados. Las tasas se entrenan junto con los pesos de la MLP.}\label{fig:arquitectura}
+\end{figure*}
+
+\subsection{Función de pérdida y entrenamiento}
+El residual $r_\phi(t)=d\widehat X_\phi(t)/dt-f(\widehat X_\phi(t),\theta)$ se obtiene por diferenciación automática respecto del tiempo en días. Para un conjunto de $K$ semanas se usa $s_y=\max_k y_k$ y $s_f=s_y/(7\rho N_*)$. Con $M=4K+1$ puntos uniformes de colocación, la pérdida es
+\begin{align}
+\mathcal L_d&=\frac1K\sum_k\left(\frac{\widehat y_k-y_k}{s_y}\right)^2,\\
+\mathcal L_f&=\frac1{5M}\sum_{j=1}^M\sum_{q=1}^5\left(\frac{r_{\phi,q}(t_j)}{s_f}\right)^2,\\
+\mathcal L&=100\mathcal L_d+\lambda_f\mathcal L_f.\label{eq:loss}
+\end{align}
+La escala $s_f$ representa un flujo diario de referencia y evita que residuos pequeños en proporciones desaparezcan frente al error de casos. No se usa información del periodo reservado para calcular las escalas de entrenamiento. Se prueban $\lambda_f=1$ para los tres tamaños y $\lambda_f=10$ para la red de tres capas de 32 neuronas.
+
+Cada entrenamiento utiliza 2500 pasos de Adam, tasa de aprendizaje 0.003, seguidos de hasta 500 iteraciones de L-BFGS con búsqueda \textit{strong Wolfe} e historial de 50 vectores. Se conservan el estado de menor pérdida completa entre los evaluados y el gradiente final. El presupuesto de iteraciones y las tolerancias del optimizador no se interpretan como una demostración de convergencia. Los historiales permiten comparar la pérdida al terminar Adam con la obtenida después del refinamiento.
+
+\subsection{Diseño de la evaluación}
+Las 313 semanas de 2017--2022 forman el entrenamiento; las 52 de 2023 se usan para seleccionar la configuración con menor RMSE de validación. Se reentrena esa configuración sobre 2017--2023 y se evalúan una sola vez las 52 semanas de 2024. Las predicciones de ese año son extrapolaciones de la red sin actualizarla con observaciones nuevas.
+
+En el experimento retrospectivo se entrena con las 417 semanas y dos semillas, 2026 y 2027. Para cada ajuste se integran también las ecuaciones mediante DOP853, con las tasas aprendidas y el mismo estado inicial. Esta reintegración no reajusta parámetros: comprueba si la trayectoria neuronal se aproxima a la solución del sistema. Se informa RMSE, MAE y $R^2$, junto con el residual diferencial en 2001 puntos de comprobación y los errores de conservación.
+
+El control sintético contiene 26 semanas generadas con DOP853, $X_0=(0.98,0.01,0.01,0.95,0.05)$ y tasas $(0.35,0.45,0.10)$ día$^{-1}$. No se añade ruido de observación. Se utiliza la arquitectura seleccionada, $\lambda_f=10$ y 729 puntos de colocación para comprobar la recuperación de tasas en un escenario que sí satisface el modelo. Sus resultados se interpretan como un control numérico de una realización, no como una estimación de incertidumbre.
+
+\section{Resultados}
+\input{discusion_resultados.tex}
+
+\section{Conclusiones}
+\input{conclusiones.tex}
+
+\newpage
+\bibliographystyle{apalike}
+{\footnotesize\bibliography{referencias}}
+\end{document}

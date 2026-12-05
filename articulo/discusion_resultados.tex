@@ -1,0 +1,50 @@
+
+\subsection{Selección de arquitectura}
+La tabla~\ref{tab:arquitecturas} presenta la comparación temporal. La red de 3 capas de 64 neuronas obtuvo el menor RMSE de validación: 546.68 casos. Sus 8773 parámetros neuronales, más tres parámetros de tasas, ofrecen mayor capacidad de representación, aunque las cuatro configuraciones presentan $R^2$ negativo en 2023. Por tanto, la elección identifica la mejor alternativa dentro del experimento, sin establecer una capacidad predictiva satisfactoria.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Comparación de redes. RMSE en casos semanales; $p$ cuenta pesos y sesgos de la MLP.}\label{tab:arquitecturas}
+\begin{tabular}{lrrrr}\toprule Red&$\lambda_f$&$p$&Entren.&Valid.\\\midrule
+\tableinput{tabla_arquitecturas.tex}
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Ajuste de los ocho años}
+La PINN alcanza RMSE de 44.86 y 45.17 casos con las semillas 2026 y 2027, respectivamente (tabla~\ref{tab:ajustes}). La figura~\ref{fig:ajuste} muestra que la salida neuronal sigue los brotes sucesivos, y permite contrastarla con la trayectoria que generan sus tasas al integrar las ecuaciones.
+
+\begin{table}[htbp]\centering\small
+\caption{Ajuste retrospectivo de 417 semanas. Estas métricas no corresponden al periodo de prueba.}\label{tab:ajustes}
+\begin{tabular}{lrrr}\toprule Ajuste&RMSE&MAE&$R^2$\\\midrule
+\tableinput{tabla_ajustes.tex}
+\bottomrule\end{tabular}\end{table}
+
+Las tasas estimadas son $(0.2404, 0.1867, 0.1754)$ para la semilla 2026 y $(0.2766, 0.1763, 0.1854)$ para 2027, en el orden $(\beta_h,\beta_v,\gamma)$. La proximidad de sus errores de casos convive con diferencias en las tasas. Dos inicializaciones permiten observar esa sensibilidad, pero no construyen intervalos de confianza ni demuestran identificabilidad. Los estados vectoriales no se observan y la escala $\rho N_*$ permanece supuesta.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.88\textwidth]{figuras/ajuste_completo.pdf}
+\caption{Ajuste de toda la serie y verificación dinámica. El panel inferior integra el sistema con las tasas de la PINN, sin volver a ajustarlas. La discrepancia muestra que el ajuste neuronal no equivale a resolver exactamente el modelo.}\label{fig:ajuste}
+\end{figure*}
+
+La conservación humana y vectorial presenta errores máximos del orden de $10^{-16}$, como corresponde a la construcción de las salidas. En cambio, el residual diferencial global de la primera semilla es $7.97\times10^{-6}$ día$^{-1}$. Aunque es pequeño en unidades de proporción, al reintegrar las tasas el RMSE frente a los datos aumenta a 1468.23 casos. Esta diferencia es decisiva: la penalización local permite una trayectoria neuronal que se aparta considerablemente de la solución del problema de valor inicial a lo largo de 2919 días.
+
+En la primera ejecución completa, la pérdida baja de 0.02606 al terminar Adam a 0.02135 en el estado seleccionado, una reducción de 18.1\%. El gradiente final tiene norma infinito 0.00274; no se declara convergencia por haber agotado el presupuesto. Los tiempos registrados fueron 230.3 y 226.5 segundos, con dos hilos de CPU; describen estas ejecuciones y no un ensayo aislado de rendimiento.
+
+\subsection{Prueba temporal y control sintético}
+La tabla~\ref{tab:prueba} muestra el resultado sobre 2024 después de reentrenar con 2017--2023. La extrapolación directa de la PINN presenta RMSE de 25922.05 casos. Su conservación exacta no evita esa falla: fuera del intervalo de entrenamiento no se penaliza el residual diferencial. El residual global pasa de $4.16\times10^{-5}$ en el intervalo entrenado a $9.54\times10^{-4}$ día$^{-1}$ al incluir el año reservado. Estos resultados impiden atribuir capacidad de pronóstico a esta configuración.
+
+\begin{table}[htbp]\centering\small
+\caption{Prueba temporal en las 52 semanas de 2024.}\label{tab:prueba}
+\begin{tabular}{lrr}\toprule Salida evaluada&RMSE&MAE\\\midrule
+\tableinput{tabla_prueba.tex}
+\bottomrule\end{tabular}\end{table}
+
+En el control sintético, la red obtiene RMSE de 34.84 casos y tasas $(0.3469, 0.4839, 0.1199)$. Los errores relativos de $\beta_h$, $\beta_v$ y $\gamma$ son 0.88, 7.54, 19.88\%, respectivamente. La reintegración con esas tasas produce RMSE de 1302.07. La figura~\ref{fig:control} muestra el entrenamiento del ajuste real y la aproximación del control sintético. Este control separa el comportamiento numérico de la red de las incompatibilidades entre una serie real extensa y un sistema sin reinfección, estacionalidad ni cambios de notificación.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.9\textwidth]{figuras/entrenamiento_control.pdf}
+\caption{Izquierda: pérdida del ajuste completo, semilla 2026; cada fase usa su propio contador de pasos o evaluaciones. Derecha: incidencia sintética generada por el sistema y aproximación neuronal. El buen ajuste de incidencia convive con errores de recuperación de tasas.}\label{fig:control}
+\end{figure*}
+
+\subsection{Comparación de pérdidas en la PINN}
+Un segundo control sintético adapta la estructura de datos, condición inicial y residual diferencial de \cite{ogueda2023}. Se cruzan observación de cinco estados o solo incidencia con condición inicial penalizada o exacta, usando dos semillas por variante. Las ocho ejecuciones emplean red 3x64, 729 puntos, 5000 pasos de Adam y hasta 1500 iteraciones de L-BFGS. Se restaura el mejor estado de Adam antes del refinamiento. La pérdida es $L_d+10L_0+10L_f$: $L_0$ mide el error inicial, $L_f$ promedia la norma cuadrada del residual multiplicado por siete días y $L_d$ usa proporciones de estados o incidencia dividida por $\rho N_*$. El caso exacto anula $L_0$ por construcción.
+
+Al observar todos los estados, el error relativo medio de las tres tasas queda por debajo de 0.04\% en ambas formulaciones, promediando las dos semillas. Con incidencia únicamente, alcanza 34.92\% para condición penalizada y 23.21\% para condición exacta. La diferencia indica que cambiar la pérdida no basta para recuperar las tasas con información parcial bajo este presupuesto. Las tasas verdaderas solo se usan para generar y evaluar el control. Esta comparación no reentrena la serie real ni aísla el efecto del cambio de optimizador; las ocho ejecuciones y su verificación se documentan en la nota técnica adjunta.

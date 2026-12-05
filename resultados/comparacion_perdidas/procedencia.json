@@ -1,0 +1,7 @@
+{
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "cpu_threads": 2,
+  "source_sha256": "c919cbf647902e9cc431fb7eb17ce87e91b31cbe32fb5a85af7826b554cd4c33",
+  "selection": "No se selecciona por ajuste de datos reales ni se consulta 2024"
+}

@@ -1,0 +1,7 @@
+{
+  "best_states_condition": "explicita",
+  "best_incidence_condition": "exacta",
+  "comparison_is_controlled_synthetic": true,
+  "real_data_retrained": false,
+  "lbfgs_restoration_verified_all_runs": true
+}

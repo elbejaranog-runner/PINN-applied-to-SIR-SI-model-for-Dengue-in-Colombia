@@ -1,0 +1,234 @@
+[
+  {
+    "config": {
+      "adam_steps": 2500,
+      "lbfgs_steps": 500,
+      "lr": 0.003,
+      "data_weight": 100.0,
+      "name": "2x32",
+      "depth": 2,
+      "width": 32,
+      "physics_weight": 1.0
+    },
+    "seed": 2026,
+    "seconds": 124.98270580000008,
+    "rates": [
+      0.11955967270650415,
+      0.32953316679931005,
+      0.17635999380873912
+    ],
+    "loss": 0.04374727151754966,
+    "data_loss": 0.00042915278444609985,
+    "physics_loss": 0.0008319930729396769,
+    "gradient_inf": 0.01136080042652874,
+    "adam_end": {
+      "loss": 0.047792043585243,
+      "data": 0.0004709014066754111,
+      "physics": 0.0007019029177018927
+    },
+    "lbfgs_evaluations": 529,
+    "network_parameters": 1285,
+    "flow_scale": 0.00022261964633097525,
+    "training_weeks": 313,
+    "termination": "presupuesto de optimización; gradiente final registrado",
+    "train": {
+      "rmse": 30.07963650144147,
+      "mae": 18.096027787424408,
+      "r2": 0.9845049708467108
+    },
+    "validation": {
+      "rmse": 572.1805913885528,
+      "mae": 415.1417060909564,
+      "r2": -1.176514231392793
+    },
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        6.986952736473149e-06,
+        5.615498555817413e-06,
+        6.372886517326733e-06,
+        6.527709052420179e-06,
+        6.527709052420172e-06
+      ],
+      "residual_rmse_overall": 6.421635088992816e-06,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 3.441361867539992e-05,
+      "initial_error": 1.1102230246251565e-16
+    },
+    "name": "2x32"
+  },
+  {
+    "config": {
+      "adam_steps": 2500,
+      "lbfgs_steps": 500,
+      "lr": 0.003,
+      "data_weight": 100.0,
+      "name": "3x32",
+      "depth": 3,
+      "width": 32,
+      "physics_weight": 1.0
+    },
+    "seed": 2026,
+    "seconds": 145.45744079999986,
+    "rates": [
+      0.2205969061509019,
+      0.1625966971588872,
+      0.18993405809848424
+    ],
+    "loss": 0.02471596771760115,
+    "data_loss": 0.000238390199852281,
+    "physics_loss": 0.0008769477323730492,
+    "gradient_inf": 0.02621342786905312,
+    "adam_end": {
+      "loss": 0.04907630854680661,
+      "data": 0.0004873155184912055,
+      "physics": 0.00034475669768606657
+    },
+    "lbfgs_evaluations": 538,
+    "network_parameters": 2341,
+    "flow_scale": 0.00022261964633097525,
+    "training_weeks": 313,
+    "termination": "presupuesto de optimización; gradiente final registrado",
+    "train": {
+      "rmse": 22.418720122017746,
+      "mae": 16.181877782635365,
+      "r2": 0.9913926619366175
+    },
+    "validation": {
+      "rmse": 568.9558146277086,
+      "mae": 411.2542653466801,
+      "r2": -1.1520499488912272
+    },
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        5.685392861641746e-06,
+        6.587536370518342e-06,
+        5.097620473502546e-06,
+        7.594434828608252e-06,
+        7.594434828608241e-06
+      ],
+      "residual_rmse_overall": 6.5887167589438405e-06,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 3.939278500557006e-05,
+      "initial_error": 1.1102230246251565e-16
+    },
+    "name": "3x32"
+  },
+  {
+    "config": {
+      "adam_steps": 2500,
+      "lbfgs_steps": 500,
+      "lr": 0.003,
+      "data_weight": 100.0,
+      "name": "3x64",
+      "depth": 3,
+      "width": 64,
+      "physics_weight": 1.0
+    },
+    "seed": 2026,
+    "seconds": 259.14454300000034,
+    "rates": [
+      0.19972658282359912,
+      0.1768149472518566,
+      0.14148019365851597
+    ],
+    "loss": 0.040700756636823654,
+    "data_loss": 0.000398421453472475,
+    "physics_loss": 0.0008586112895761544,
+    "gradient_inf": 0.017304308814305072,
+    "adam_end": {
+      "loss": 0.05275397825513113,
+      "data": 0.0005181488373229003,
+      "physics": 0.0009390945228410998
+    },
+    "lbfgs_evaluations": 535,
+    "network_parameters": 8773,
+    "flow_scale": 0.00022261964633097525,
+    "training_weeks": 313,
+    "termination": "presupuesto de optimización; gradiente final registrado",
+    "train": {
+      "rmse": 28.982642116305286,
+      "mae": 17.763425314896956,
+      "r2": 0.9856145590554191
+    },
+    "validation": {
+      "rmse": 546.6842502368547,
+      "mae": 386.14747350221285,
+      "r2": -0.9868651448118215
+    },
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        5.758011381070882e-06,
+        8.568519326144708e-06,
+        4.8645838841484006e-06,
+        6.393867816691666e-06,
+        6.393867816691645e-06
+      ],
+      "residual_rmse_overall": 6.511551062344888e-06,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 3.004905626416066e-05,
+      "initial_error": 1.1102230246251565e-16
+    },
+    "name": "3x64"
+  },
+  {
+    "config": {
+      "adam_steps": 2500,
+      "lbfgs_steps": 500,
+      "lr": 0.003,
+      "data_weight": 100.0,
+      "name": "3x32_fisica10",
+      "depth": 3,
+      "width": 32,
+      "physics_weight": 10.0
+    },
+    "seed": 2026,
+    "seconds": 174.8085611000006,
+    "rates": [
+      0.2834558898445726,
+      0.12352686115641864,
+      0.1654860437500787
+    ],
+    "loss": 0.04316205339783858,
+    "data_loss": 0.0004087298527571897,
+    "physics_loss": 0.00022890681221196093,
+    "gradient_inf": 0.017261347277677794,
+    "adam_end": {
+      "loss": 0.15668102994925662,
+      "data": 0.0014608621321811116,
+      "physics": 0.001059481673114546
+    },
+    "lbfgs_evaluations": 549,
+    "network_parameters": 2341,
+    "flow_scale": 0.00022261964633097525,
+    "training_weeks": 313,
+    "termination": "presupuesto de optimización; gradiente final registrado",
+    "train": {
+      "rmse": 29.355183247382293,
+      "mae": 17.89698628117725,
+      "r2": 0.9852423630608235
+    },
+    "validation": {
+      "rmse": 549.4156163024865,
+      "mae": 390.07369158927736,
+      "r2": -1.0067684545211701
+    },
+    "diagnostics": {
+      "residual_rmse_per_day": [
+        2.2569773086946128e-06,
+        3.872002645341918e-06,
+        2.261519165341987e-06,
+        3.903769651279103e-06,
+        3.903769651279091e-06
+      ],
+      "residual_rmse_overall": 3.3370542390917687e-06,
+      "human_mass_error": 2.220446049250313e-16,
+      "vector_mass_error": 2.220446049250313e-16,
+      "minimum_state": 3.345597861564467e-05,
+      "initial_error": 1.1102230246251565e-16
+    },
+    "name": "3x32_fisica10"
+  }
+]

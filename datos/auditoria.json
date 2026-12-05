@@ -1,0 +1,39 @@
+{
+  "source_file": "merged_dataset_dengue.csv",
+  "source": "INS-SIVIGILA; archivo suministrado por el autor",
+  "raw_rows": 819814,
+  "valle_event_rows": 167574,
+  "excluded_status": 0,
+  "duplicates_removed": 0,
+  "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "weeks": 417,
+  "cases": 167574,
+  "zero_weeks": 0,
+  "weekly_time": "Campos ano y semana del archivo; sin reasignar por ini_sin",
+  "territory": "cod_dpto_o=76; ocurrencia; incluye Cali y Buenaventura",
+  "case_definition": "Evento 210; probables y confirmados; excluye ajustes 6 y D",
+  "population_reference": 4658811,
+  "rho_assumed": 0.2,
+  "population_interpretation": "Población de referencia constante tomada de la monografía (2022); no serie demográfica anual",
+  "annual_cases": {
+    "2017": 4859,
+    "2018": 2284,
+    "2019": 7378,
+    "2020": 28300,
+    "2021": 8444,
+    "2022": 4216,
+    "2023": 23983,
+    "2024": 88110
+  },
+  "raw_sha256": "80cd64a4e457af3c8b18940e4029760b8a8ca3f571f1e4bff721e8053a3e7bad",
+  "weekly_sha256": "e6708ad15175a489a8599eba46d5216d832419b47e743074b7ee37762090762d"
+}

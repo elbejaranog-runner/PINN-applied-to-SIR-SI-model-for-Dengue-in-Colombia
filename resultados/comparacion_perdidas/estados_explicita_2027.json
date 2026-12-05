@@ -1,0 +1,89 @@
+{
+  "id": "estados_explicita_2027",
+  "observation": "estados",
+  "ic_mode": "explicita",
+  "seed": 2027,
+  "rates": [
+    0.34987419778929085,
+    0.4499152907498848,
+    0.09999163078685322
+  ],
+  "relative_parameter_error": [
+    0.0003594348877403572,
+    0.00018824277803382766,
+    8.36921314678607e-05
+  ],
+  "mean_parameter_error_percent": 0.02104565990806818,
+  "max_parameter_error_percent": 0.03594348877403572,
+  "loss": 1.2968676223340034e-06,
+  "data_loss": 1.5328120208887287e-07,
+  "initial_loss": 2.3496528221877544e-10,
+  "physics_loss": 1.1412367674229428e-07,
+  "seconds": 428.55969890000006,
+  "adam_end_loss": 0.0010761175888819186,
+  "adam_best_loss": 0.0010761175888819186,
+  "lbfgs_start_loss": 0.0010761175888819186,
+  "lbfgs_evaluations": 1622,
+  "gradient_inf": 3.9840167935086845e-06,
+  "fit": {
+    "rmse": 66.97962733538063,
+    "mae": 39.01034378452363,
+    "r2": 0.9999995087127591
+  },
+  "ode_true_initial": {
+    "rmse": 53.43626693571681,
+    "mae": 21.81488535800309,
+    "r2": 0.9999996873040525
+  },
+  "ode_network_initial": {
+    "rmse": 47.11689810607846,
+    "mae": 19.238844964860625,
+    "r2": 0.9999997568896691
+  },
+  "neural_ode_gap_rmse": 76.52367689547108,
+  "state_rmse": 0.00017182131587663136,
+  "diagnostics": {
+    "residual_rmse_per_day": [
+      2.934945615868276e-05,
+      2.450473082934818e-05,
+      1.4597191941754963e-05,
+      1.33471934708975e-05,
+      1.3347193470897507e-05
+    ],
+    "residual_rmse_overall": 2.015562238936233e-05,
+    "human_mass_error": 2.220446049250313e-16,
+    "vector_mass_error": 2.220446049250313e-16,
+    "minimum_state": 1.5240420421622135e-07,
+    "initial_error": 1.1957362728414953e-05
+  },
+  "config": {
+    "depth": 3,
+    "width": 64,
+    "adam_steps": 5000,
+    "lbfgs_steps": 1500,
+    "initial_lr": 0.001,
+    "lr_step": 1000,
+    "lr_factor": 0.5,
+    "weights": {
+      "data": 1.0,
+      "initial": 10.0,
+      "physics": 10.0
+    },
+    "collocation": 729,
+    "time_scale_days": 7,
+    "observation_times": 26
+  },
+  "truth": [
+    0.35,
+    0.45,
+    0.1
+  ],
+  "x0": [
+    0.98,
+    0.01,
+    0.01,
+    0.95,
+    0.05
+  ],
+  "source": "Adaptación controlada; no réplica literal del artículo"
+}
