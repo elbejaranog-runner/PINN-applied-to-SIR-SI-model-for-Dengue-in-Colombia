@@ -8,7 +8,7 @@ El proyecto implementa una red neuronal informada por las ecuaciones del modelo 
 
 ## Entregables
 
-- `entrega/Articulo_PINN_Dengue.pdf`: artículo en la plantilla UNAL.
+- `entrega/Articulo_PINN_Dengue_aclarado.pdf`: artículo en la plantilla UNAL con aclaraciones de alcance en las figuras.
 - `articulo/main.tex`: fuente editable, bibliografía y figuras del artículo.
 - `src/`: implementación en Python, preparación de datos y generación de resultados.
 - `datos/serie_semanal.csv`: serie agregada utilizada en todos los experimentos.
@@ -122,3 +122,32 @@ Para recuperar un modelo se carga su archivo `.pt` con PyTorch, se construye `St
 Los datos corresponden al evento 210 de INS–Sivigila en el archivo suministrado. El modelo determinista, las cotas y los supuestos iniciales proceden de la monografía de Elián Steven Bejarano González. El artículo cita los antecedentes científicos de PINNs y modelos vector–huésped; la bibliografía completa está en `articulo/referencias.bib`.
 
 Repositorio del proyecto: https://github.com/elbejaranog-runner/PINN-applied-to-SIR-SI-model-for-Dengue-in-Colombia
+
+## Ensayo de refuerzo físico y escala del control sintético
+
+El punto de retorno es el commit `93330a9`, marcado como `respaldo-pinn-antes-mejora`. Se continuó el entrenamiento desde los pesos originales con peso físico 10 o 100, 600 pasos de Adam a 0,0001 y hasta 600 iteraciones de L-BFGS. Se mantuvieron la red, las ecuaciones, las condiciones iniciales y las 417 semanas.
+
+El criterio previo exige, en ambas semillas, no aumentar el RMSE de la PINN y reducir tanto el RMSE de reintegración como la discrepancia entre ambas trayectorias. Este ensayo evalúa ajuste retrospectivo, no pronóstico.
+
+| Variante | Semilla | RMSE PINN | RMSE reintegración | Discrepancia PINN–EDO |
+|---|---:|---:|---:|---:|
+| Original | 2026 | 44.86 | 1468.23 | 1467.07 |
+| Original | 2027 | 45.17 | 1643.73 | 1642.22 |
+| Refuerzo físico 10 | 2026 | 43.87 | 1612.87 | 1610.85 |
+| Refuerzo físico 10 | 2027 | 44.68 | 1630.46 | 1629.12 |
+| Refuerzo físico 100 | 2026 | 46.57 | 1710.60 | 1708.28 |
+| Refuerzo físico 100 | 2027 | 46.81 | 1690.33 | 1687.55 |
+
+Se conserva la versión original: ninguna variante satisface el criterio en ambas semillas.
+
+La decisión se limita a estas dos continuaciones del entrenamiento y al presupuesto fijado. No establece que otra parametrización o estrategia de optimización sea incapaz de mejorar la PINN.
+
+La curva reintegrada de la figura 2 es una comprobación de las tasas estimadas por la PINN. Su discrepancia identifica una limitación de ese entrenamiento y esos parámetros; no permite concluir que las ecuaciones diferenciales sean inadecuadas para modelar epidemias. La capacidad de esta formulación concreta, con tasas constantes durante ocho años, requiere una evaluación propia.
+
+El control original de 26 semanas es una prueba matemática sin calibración a la magnitud de Sivigila. Sus cientos de miles de casos semanales son simulados y no deben interpretarse como registros ni como un escenario validado para el Valle del Cauca.
+
+El control adicional usa 52 semanas, tasas conocidas (0,12; 0,20; 0,10) por día y la regla inicial del modelo aplicada a 196 casos. Mantiene rho=0,20 y N=4.658.811; produce 166.50 casos en la primera semana y un máximo de 2236.65 dentro de las 52 semanas, frente a 3091 observados. El intervalo simulado representa una fase de crecimiento, no un ciclo epidémico completo. Esta compatibilidad de magnitud no equivale a validación epidemiológica. No se recortó ni reescaló la salida de la simulación.
+
+En ese control, el RMSE de la PINN es 3.25 y el de la reintegración es 63.53 casos semanales. Los errores relativos de beta_h, beta_v y gamma son, respectivamente, 14.10 %, 33.98 %, 15.66 %; el ajuste de incidencia no implica recuperación exacta de tasas.
+
+Para reproducir: `python -m src.ensayo_mejora`, `python -m src.verificar_ensayo` y `python -m src.informe_ensayo`. Los resultados se guardan en `resultados/ensayo_mejora`.

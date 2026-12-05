@@ -18,7 +18,7 @@ pdf=root/'articulo/main.pdf'
 pages=len(PdfReader(pdf).pages)
 if pages>6:
     raise RuntimeError(f'El artículo tiene {pages} páginas; el máximo es seis')
-target=root/'entrega/Articulo_PINN_Dengue.pdf'
+target=root/'entrega/Articulo_PINN_Dengue_aclarado.pdf'
 target.parent.mkdir(exist_ok=True)
 shutil.copy2(pdf,target)
 print(f'Artículo compilado: {pages} páginas. {target}')

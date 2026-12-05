@@ -21,7 +21,7 @@ Las tasas estimadas son $(0.2404, 0.1867, 0.1754)$ para la semilla 2026 y $(0.27
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.88\textwidth]{figuras/ajuste_completo.pdf}
-\caption{Ajuste de toda la serie y verificación dinámica. El panel inferior integra el sistema con las tasas de la PINN, sin volver a ajustarlas. La discrepancia muestra que el ajuste neuronal no equivale a resolver exactamente el modelo.}\label{fig:ajuste}
+\caption{Ajuste de toda la serie y verificación dinámica. El panel inferior integra las tasas aprendidas por la PINN, sin reajustarlas. Su discrepancia evidencia una limitación de este entrenamiento y sus parámetros; no demuestra que las EDO sean inadecuadas para modelar epidemias.}\label{fig:ajuste}
 \end{figure*}
 
 La conservación humana y vectorial presenta errores máximos del orden de $10^{-16}$, como corresponde a la construcción de las salidas. En cambio, el residual diferencial global de la primera semilla es $7.97\times10^{-6}$ día$^{-1}$. Aunque es pequeño en unidades de proporción, al reintegrar las tasas el RMSE frente a los datos aumenta a 1468.23 casos. Esta diferencia es decisiva: la penalización local permite una trayectoria neuronal que se aparta considerablemente de la solución del problema de valor inicial a lo largo de 2919 días.
@@ -41,7 +41,7 @@ En el control sintético, la red obtiene RMSE de 34.84 casos y tasas $(0.3469, 0
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.9\textwidth]{figuras/entrenamiento_control.pdf}
-\caption{Izquierda: pérdida del ajuste completo, semilla 2026; cada fase usa su propio contador de pasos o evaluaciones. Derecha: incidencia sintética generada por el sistema y aproximación neuronal. El buen ajuste de incidencia convive con errores de recuperación de tasas.}\label{fig:control}
+\caption{Izquierda: pérdida del ajuste completo, semilla 2026; cada fase usa su propio contador. Derecha: control matemático sin calibración a la magnitud de Sivigila. Sus cientos de miles de casos semanales son simulados; no representan registros ni un escenario validado del Valle del Cauca.}\label{fig:control}
 \end{figure*}
 
 \subsection{Comparación de pérdidas en la PINN}

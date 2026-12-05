@@ -1,0 +1,13 @@
+{
+  "reference_commit": "93330a9740b988ce24eace08b2dadd0846ee4071",
+  "weights": [
+    10,
+    100
+  ],
+  "seeds": [
+    2026,
+    2027
+  ],
+  "acceptance": "En ambas semillas: RMSE neuronal no mayor al original, menor RMSE reintegrado y menor discrepancia PINN-EDO.",
+  "scope": "Ajuste retrospectivo; no se usa para afirmar mejora predictiva ni se cambia el modelo."
+}

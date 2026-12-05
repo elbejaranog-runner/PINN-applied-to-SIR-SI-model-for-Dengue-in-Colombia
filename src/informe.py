@@ -70,7 +70,7 @@ Las tasas estimadas son $({params_a})$ para la semilla 2026 y $({params_b})$ par
 
 \begin{{figure*}}[t]\centering
 \includegraphics[width=.88\textwidth]{{figuras/ajuste_completo.pdf}}
-\caption{{Ajuste de toda la serie y verificación dinámica. El panel inferior integra el sistema con las tasas de la PINN, sin volver a ajustarlas. La discrepancia muestra que el ajuste neuronal no equivale a resolver exactamente el modelo.}}\label{{fig:ajuste}}
+\caption{{Ajuste de toda la serie y verificación dinámica. El panel inferior integra las tasas aprendidas por la PINN, sin reajustarlas. Su discrepancia evidencia una limitación de este entrenamiento y sus parámetros; no demuestra que las EDO sean inadecuadas para modelar epidemias.}}\label{{fig:ajuste}}
 \end{{figure*}}
 
 La conservación humana y vectorial presenta errores máximos del orden de $10^{{-16}}$, como corresponde a la construcción de las salidas. En cambio, el residual diferencial global de la primera semilla es ${sci(a['diagnostics']['residual_rmse_overall'])}$ día$^{{-1}}$. Aunque es pequeño en unidades de proporción, al reintegrar las tasas el RMSE frente a los datos aumenta a {fmt(a['ode_same_rates']['rmse'])} casos. Esta diferencia es decisiva: la penalización local permite una trayectoria neuronal que se aparta considerablemente de la solución del problema de valor inicial a lo largo de 2919 días.
@@ -90,7 +90,7 @@ En el control sintético, la red obtiene RMSE de {fmt(synthetic['fit']['rmse'])}
 
 \begin{{figure*}}[t]\centering
 \includegraphics[width=.9\textwidth]{{figuras/entrenamiento_control.pdf}}
-\caption{{Izquierda: pérdida del ajuste completo, semilla 2026; cada fase usa su propio contador de pasos o evaluaciones. Derecha: incidencia sintética generada por el sistema y aproximación neuronal. El buen ajuste de incidencia convive con errores de recuperación de tasas.}}\label{{fig:control}}
+\caption{{Izquierda: pérdida del ajuste completo, semilla 2026; cada fase usa su propio contador. Derecha: control matemático sin calibración a la magnitud de Sivigila. Sus cientos de miles de casos semanales son simulados; no representan registros ni un escenario validado del Valle del Cauca.}}\label{{fig:control}}
 \end{{figure*}}
 '''
     comparison=RES/'comparacion_perdidas/resumen_agrupado.csv'
@@ -107,7 +107,7 @@ Al observar todos los estados, el error relativo medio de las tres tasas queda p
     (ART/'discusion_resultados.tex').write_text(text,encoding='utf-8')
     conclusions=rf'''La arquitectura implementada integra los cinco estados SIR--SI, la observación de incidencia y las ecuaciones diferenciales en un procedimiento reproducible. El anclaje inicial y las salidas por grupos garantizan las restricciones poblacionales. La red seleccionada, de tres capas de 64 neuronas, describe retrospectivamente las 417 semanas con RMSE de {fmt(a['fit']['rmse'])} casos en la primera semilla, pero ese ajuste no implica que sus tasas reproduzcan la trayectoria al resolver las ecuaciones.
 
-La prueba de 2024 y la reintegración independiente delimitan el alcance del resultado: esta PINN funciona como aproximación retrospectiva flexible bajo una penalización dinámica, pero la configuración ejecutada no constituye un modelo predictivo validado ni una estimación epidemiológica identificada. Para series multianuales, el cumplimiento global de las ecuaciones debe evaluarse junto al error de datos. Ampliar el modelo con mecanismos que expliquen brotes recurrentes y estudiar el balance de pérdidas son extensiones justificadas por los resultados, manteniendo una evaluación temporal separada.'''
+La prueba de 2024 y la reintegración independiente delimitan el alcance del resultado: esta PINN funciona como aproximación retrospectiva flexible bajo una penalización dinámica, pero la configuración ejecutada no constituye un modelo predictivo validado ni una estimación epidemiológica identificada. El error de datos debe acompañarse de una verificación dinámica global y una evaluación temporal separada.'''
     (ART/'conclusiones.tex').write_text(conclusions,encoding='utf-8')
     (ART/'resultados.tex').write_text('% Cifras generadas por src.informe a partir de las ejecuciones.\n',encoding='utf-8')
     summary={'selected_architecture':chosen['config'],'retrospective':a['fit'],
