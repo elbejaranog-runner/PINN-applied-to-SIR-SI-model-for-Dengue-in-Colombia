@@ -20,16 +20,11 @@
 \newcommand{\metric}[3]{\begin{minipage}[t]{#1\linewidth}\centering{\color{jpteal}\bfseries\fontsize{52}{60}\selectfont #2\par}\vspace{.2cm}{\fontsize{27}{34}\selectfont #3\par}\end{minipage}}
 \begin{document}
 \begin{frame}[t]
-\begin{beamercolorbox}[wd=.99\textwidth,sep=1cm]{block title}
-\begin{minipage}{.55\linewidth}
-{\fontsize{32}{40}\selectfont\bfseries Departamento de Estadística\par}
-{\fontsize{28}{36}\selectfont Facultad de Ciencias\par Universidad Nacional de Colombia\par}
-\end{minipage}\hfill
-\begin{minipage}{.42\linewidth}\raggedleft
-{\color{jpteal}\bfseries\fontsize{47}{56}\selectfont Inteligencia Artificial\par}
-{\fontsize{29}{38}\selectfont Proyecto del curso · 2026\par}
-\end{minipage}
-\end{beamercolorbox}
+\begin{center}
+\includegraphics[width=.98\textwidth]{banner_seminario.png}
+\vspace{.2cm}
+{\color{jpteal}\bfseries\fontsize{36}{44}\selectfont Inteligencia Artificial · Proyecto del curso · 2026\par}
+\end{center}
 \vspace{.8cm}
 \begin{center}
 {\bfseries\fontsize{62}{72}\selectfont UNA PINN PARA EL MODELO SIR--SI\par DE DENGUE EN EL VALLE DEL CAUCA\par}
@@ -44,7 +39,7 @@
 \vspace{.8cm}
 \begin{block}{La arquitectura: aprender estados y tasas con las ecuaciones}
 \centering
-\includegraphics[width=.99\linewidth]{figuras/arquitectura.pdf}
+\includegraphics[width=.99\linewidth,height=20.5cm,keepaspectratio]{figuras/arquitectura.pdf}\par
 \vspace{.3cm}
 {\bodyfont\textbf{Positividad}\quad$\bullet$\quad\textbf{Conservación de las poblaciones}\quad$\bullet$\quad\textbf{Condición inicial exacta}\par}
 \vspace{.5cm}
