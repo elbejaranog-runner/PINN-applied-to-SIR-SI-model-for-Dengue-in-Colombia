@@ -16,7 +16,15 @@
     "sha256": "851df5a123c3f1285cb0c59765641d58cae5349cff476413c9968cdc613271d7"
   },
   "PINN_Dengue_Proyecto.zip": {
-    "bytes": 5327117,
-    "sha256": "5b60da32d3d893e9c391ffb6ba4cd70f00a80274ff1745ffa5695eb5945489c9"
+    "bytes": 5750149,
+    "sha256": "c0d6072afb05e7a8cd7ca2f1af5f16bd2bdbfc26eb563a57795095e468661cd9"
+  },
+  "Poster_PINN_Dengue.pdf": {
+    "bytes": 206288,
+    "sha256": "66b472d804ba0b02a2d03bc26c64b11cf421ae0b15873365c49e282083a01115"
+  },
+  "Poster_PINN_Dengue_LaTeX.zip": {
+    "bytes": 51430,
+    "sha256": "f13dc1e4bc3b670ceb8881b156d3f326c6cae51db73c422a1e39c1d1c029cd93"
   }
 }

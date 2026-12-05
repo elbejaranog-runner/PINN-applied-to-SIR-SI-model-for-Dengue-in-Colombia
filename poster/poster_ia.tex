@@ -1,0 +1,142 @@
+\documentclass[final]{beamer}
+\usepackage[size=custom,width=90,height=120,scale=1.0]{beamerposter}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,tikz}
+\definecolor{jpnavy}{RGB}{11,32,82}
+\definecolor{jpteal}{RGB}{0,160,170}
+\definecolor{jppale}{RGB}{234,246,252}
+\setbeamercolor{normal text}{fg=jpnavy,bg=white}
+\setbeamercolor{block title}{fg=jpnavy,bg=jppale}
+\setbeamercolor{block body}{fg=jpnavy,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamerfont{block title}{size=\fontsize{38}{46}\selectfont,series=\bfseries}
+\setbeamerfont{block body}{size=\fontsize{30}{39}\selectfont}
+\setlength{\parskip}{.45em}
+\newcommand{\bodyfont}{\fontsize{30}{39}\selectfont}
+\newcommand{\captionfont}{\fontsize{25}{32}\selectfont}
+\newcommand{\metric}[3]{\begin{minipage}[t]{#1\linewidth}\centering{\color{jpteal}\bfseries\fontsize{52}{60}\selectfont #2\par}\vspace{.2cm}{\fontsize{27}{34}\selectfont #3\par}\end{minipage}}
+\begin{document}
+\begin{frame}[t]
+\begin{beamercolorbox}[wd=.99\textwidth,sep=1cm]{block title}
+\begin{minipage}{.55\linewidth}
+{\fontsize{32}{40}\selectfont\bfseries Departamento de Estadística\par}
+{\fontsize{28}{36}\selectfont Facultad de Ciencias\par Universidad Nacional de Colombia\par}
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\raggedleft
+{\color{jpteal}\bfseries\fontsize{47}{56}\selectfont Inteligencia Artificial\par}
+{\fontsize{29}{38}\selectfont Proyecto del curso · 2026\par}
+\end{minipage}
+\end{beamercolorbox}
+\vspace{.8cm}
+\begin{center}
+{\bfseries\fontsize{62}{72}\selectfont UNA PINN PARA EL MODELO SIR--SI\par DE DENGUE EN EL VALLE DEL CAUCA\par}
+\vspace{.6cm}
+{\fontsize{33}{42}\selectfont Elián Steven Bejarano González · Johan Sebastian Sosa Amado\par}
+{\fontsize{28}{36}\selectfont Profesor Darwin Eduardo Martinez Riano, Ph. D.\par}
+\vspace{.8cm}
+\metric{.31}{2017--2024}{Todos los años disponibles}\hfill
+\metric{.31}{417}{Semanas epidemiológicas}\hfill
+\metric{.31}{167\,574}{Casos de Sivigila · Valle del Cauca}
+\end{center}
+\vspace{.8cm}
+\begin{block}{La arquitectura: aprender estados y tasas con las ecuaciones}
+\centering
+\includegraphics[width=.99\linewidth]{figuras/arquitectura.pdf}
+\vspace{.3cm}
+{\bodyfont\textbf{Positividad}\quad$\bullet$\quad\textbf{Conservación de las poblaciones}\quad$\bullet$\quad\textbf{Condición inicial exacta}\par}
+\vspace{.5cm}
+{\captionfont Las conexiones ilustran las tres capas; cada capa oculta contiene 64 neuronas.\par}
+\end{block}
+\vspace{.7cm}
+\begin{columns}[t,totalwidth=.98\textwidth]
+\begin{column}{.475\textwidth}
+\begin{block}{01 · Del sistema determinista a la red}
+\centering
+\includegraphics[width=.96\linewidth]{figuras/compartimientos.pdf}
+\bodyfont
+\[z_\phi(t)=\log X_0+\frac{t}{7+t}\,\mathrm{MLP}_\phi(2t/T-1)\]
+\[\widehat X_\phi=\big(\mathrm{softmax}(z_{1:3}),\mathrm{softmax}(z_{4:5})\big)\]
+\raggedright
+\textbf{Tasas constantes:} transmisión humana $\beta_h$, transmisión vectorial $\beta_v$ y recuperación $\gamma$.
+\par\textbf{Restricciones:} $S_h+I_h+R_h=1$, $S_v+I_v=1$ y $\widehat X(0)=X_0$.
+\end{block}
+\vspace{.7cm}
+\begin{block}{02 · Dos señales para entrenar}
+\bodyfont
+\textbf{Datos: nuevos casos durante cada semana}
+\[\widehat y_k=\rho N_*\int_{7(k-1)}^{7k}\beta_h\widehat S_h(t)\widehat I_v(t)\,dt\]
+\centering{\color{jpteal}\bfseries Cuadratura de Gauss--Legendre · 5 nodos}\par
+\vspace{.6cm}\raggedright
+\textbf{Física: evolución de los cinco estados}
+\[r_\phi(t)=\frac{d\widehat X_\phi}{dt}-f(\widehat X_\phi,\theta)\]
+\centering{\color{jpteal}\bfseries Diferenciación automática · PyTorch}\par
+\vspace{.6cm}\raggedright
+\[\mathcal L=100\underbrace{\frac1K\sum_k\left(\frac{\widehat y_k-y_k}{s_y}\right)^2}_{\mathcal L_d}
++\lambda_f\underbrace{\frac1{5M}\sum_{j,q}\left(\frac{r_q(t_j)}{s_f}\right)^2}_{\mathcal L_f}\]
+{\captionfont $s_y=\max y_k$, $s_f=s_y/(7\rho N_*)$, $M=4K+1$. Se fija $\rho=0{,}20$, $N_*=4\,658\,811$ y $\mu_v=0{,}10$ día$^{-1}$. Son supuestos del modelo.\par}
+\end{block}
+\vspace{.7cm}
+\begin{block}{03 · Entrenamiento y selección}
+\bodyfont
+\centering
+{\color{jpteal}\bfseries Adam $\longrightarrow$ L-BFGS}\par
+2500 pasos\hspace{2cm}hasta 500 iteraciones\par
+\vspace{.6cm}
+\begin{tabular}{ccc}
+\textbf{2017--2022}&\textbf{2023}&\textbf{2024}\\
+Entrenamiento&Validación&Prueba\\
+313 semanas&52 semanas&52 semanas
+\end{tabular}
+\vspace{.6cm}\par\raggedright
+Se compararon redes 2×32, 3×32 y 3×64, con pesos físicos 1 y 10 según la configuración. La validación seleccionó \textbf{3×64 y $\lambda_f=1$}.
+\end{block}
+\end{column}
+\begin{column}{.475\textwidth}
+\begin{block}{04 · ¿Qué aprende de los datos?}
+\centering
+\includegraphics[width=.99\linewidth]{figuras/ajuste.pdf}
+{\captionfont Ajuste retrospectivo de las 417 semanas · semilla 2026.\par}
+\vspace{.9cm}
+\metric{.46}{44,86}{RMSE · casos semanales}\hfill
+\metric{.46}{0,9952}{$R^2$ del ajuste retrospectivo}
+\vspace{.9cm}\par\bodyfont\raggedright
+La salida neuronal sigue los brotes observados. La segunda semilla obtiene un RMSE de \textbf{45,17 casos}.
+\end{block}
+\vspace{.7cm}
+\begin{block}{05 · Ajustar los casos no basta}
+\bodyfont
+\centering
+\textbf{Mismas tasas aprendidas · mismo estado inicial}\par
+\vspace{.6cm}
+\metric{.43}{44,86}{Salida de la PINN}\hfill
+{\fontsize{44}{52}\selectfont$\longrightarrow$}\hfill
+\metric{.43}{1468,23}{Reintegración de las EDO}
+\vspace{.7cm}\par\raggedright
+Ambos valores son RMSE frente a los datos. La diferencia revela una \textbf{limitación del entrenamiento y sus parámetros}; no demuestra que las EDO sean inadecuadas para modelar epidemias.
+\vspace{.5cm}\par
+En la prueba de 2024, la extrapolación de la PINN alcanza RMSE de \textbf{25\,922,05 casos}. Esta configuración \textbf{no constituye un pronóstico validado}.
+\end{block}
+\vspace{.7cm}
+\begin{block}{Mensaje central}
+\bodyfont
+{\color{jpteal}\bfseries\fontsize{38}{48}\selectfont La arquitectura garantiza restricciones; la consistencia dinámica debe comprobarse.\par}
+\vspace{.6cm}
+La PINN combina observaciones, estados latentes y ecuaciones en una sola red. Su evaluación debe incluir el error de casos, el residual diferencial y la trayectoria reintegrada.
+\end{block}
+\vspace{.7cm}
+\begin{block}{Fuentes y proyecto reproducible}
+{\fontsize{24}{31}\selectfont
+Raissi et al. (2019). \textit{Journal of Computational Physics}, 378, 686--707.\par
+Ogueda-Oliva et al. (2023). \textit{Journal of Machine Learning for Modeling and Computing}, 4(3), 17--35.\par
+INS--Sivigila: evento 210, Valle del Cauca, 2017--2024. Modelo determinista de la monografía de E. S. Bejarano González.\par}
+\vspace{.5cm}
+\href{https://github.com/elbejaranog-runner/PINN-applied-to-SIR-SI-model-for-Dengue-in-Colombia}{\color{jpteal}\bfseries\fontsize{27}{35}\selectfont Código, artículo y resultados en GitHub $\nearrow$}\par
+{\fontsize{22}{29}\selectfont elbejaranog-runner / PINN-applied-to-SIR-SI-model-for-Dengue-in-Colombia\par}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}

@@ -23,8 +23,8 @@ with zipfile.ZipFile(output/'Articulo_PINN_Dengue_LaTeX.zip','w',zipfile.ZIP_DEF
     for path in article_files():
         archive.write(path,path.relative_to(root/'articulo'))
 
-files=[root/name for name in ['README.md','requirements.txt','reproducir.ps1','compilar_articulo.py','empaquetar.py','.gitignore']]
-for folder in ['src','tests','datos','resultados']:
+files=[root/name for name in ['README.md','requirements.txt','reproducir.ps1','compilar_articulo.py','compilar_poster.py','empaquetar.py','.gitignore']]
+for folder in ['src','tests','datos','resultados','poster']:
     files.extend(p for p in (root/folder).rglob('*') if p.is_file() and p.suffix in extensions and '__pycache__' not in p.parts)
 files.extend(article_files())
 files.extend(output.glob('*.pdf'))

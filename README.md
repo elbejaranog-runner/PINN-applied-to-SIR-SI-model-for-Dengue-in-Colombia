@@ -8,6 +8,8 @@ El proyecto implementa una red neuronal informada por las ecuaciones del modelo 
 
 ## Entregables
 
+- `entrega/Poster_PINN_Dengue.pdf`: póster visual de 90 × 120 cm para Inteligencia Artificial.
+- `entrega/Poster_PINN_Dengue_LaTeX.zip`: plantilla editable del póster. Compilar `poster_ia.tex` con pdfLaTeX; requiere `beamerposter` y `type1cm`. Las figuras se regeneran con `python -m src.figuras_poster` y el PDF con `python compilar_poster.py`.
 - `entrega/Articulo_PINN_Dengue_aclarado.pdf`: artículo en la plantilla UNAL con aclaraciones de alcance en las figuras.
 - `articulo/main.tex`: fuente editable, bibliografía y figuras del artículo.
 - `src/`: implementación en Python, preparación de datos y generación de resultados.
